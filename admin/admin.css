@@ -1,0 +1,261 @@
+/* =========================================================
+   Hotel Confort — admin.css
+   Styles spécifiques à l'espace administrateur
+   ========================================================= */
+
+body {
+    background: var(--bg-soft);
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.admin-sidebar {
+    width: 240px;
+    background: var(--primary);
+    color: #fff;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.admin-logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.admin-logo span {
+    color: var(--accent-light);
+}
+
+.admin-role-tag {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.admin-nav a {
+    padding: 12px 14px;
+    border-radius: 8px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: background 0.2s;
+}
+
+.admin-nav a:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+.admin-nav a.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.admin-sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.admin-sidebar-footer a {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.admin-sidebar-footer a:hover {
+    color: #fff;
+}
+
+/* ---------- Content area ---------- */
+.admin-content {
+    flex: 1;
+    padding: 36px 40px;
+    max-width: 1200px;
+}
+
+.admin-header {
+    margin-bottom: 28px;
+}
+
+.admin-header h1 {
+    color: var(--primary);
+    font-size: 1.7rem;
+}
+
+.admin-header p {
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.admin-section {
+    margin-top: 36px;
+}
+
+.admin-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.admin-section-header h2 {
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+/* ---------- Stats cards ---------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-card-wide {
+    grid-column: span 4;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ---------- Action bar (toolbar au-dessus des tableaux) ---------- */
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 16px;
+}
+
+.admin-toolbar form {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-toolbar input,
+.admin-toolbar select {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* ---------- Actions dans les tableaux ---------- */
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- Modale simple (ajout/édition chambre) ---------- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 520px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-box h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.modal-close-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .stat-card-wide {
+        grid-column: span 2;
+    }
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    .admin-nav {
+        flex-direction: row;
+        flex: unset;
+    }
+    .admin-sidebar-footer {
+        flex-direction: row;
+        border-top: none;
+        padding-top: 0;
+    }
+    .admin-content {
+        padding: 24px;
+    }
+}
