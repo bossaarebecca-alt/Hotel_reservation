@@ -58,12 +58,22 @@ unset($_SESSION['erreur_inscription']);
 
             <div class="form-group">
                 <label for="mot_de_passe">Mot de passe</label>
-                <input type="password" id="mot_de_passe" name="mot_de_passe" required minlength="6">
+                <div class="password-field">
+                    <input type="password" id="mot_de_passe" name="mot_de_passe" required minlength="6">
+                    <button type="button" class="password-toggle" aria-label="Afficher le mot de passe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
             </div>
 
             <div class="form-group">
                 <label for="confirmation">Confirmer le mot de passe</label>
-                <input type="password" id="confirmation" name="confirmation" required minlength="6">
+                <div class="password-field">
+                    <input type="password" id="confirmation" name="confirmation" required minlength="6">
+                    <button type="button" class="password-toggle" aria-label="Afficher le mot de passe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>

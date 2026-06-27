@@ -89,12 +89,15 @@ $labelsStatut = [
                         <td><?= number_format($r['prix_total'], 0, ',', ' ') ?> FCFA</td>
                         <td><span class="badge <?= $badgeClass ?>"><?= $label ?></span></td>
                         <td>
-                            <?php if ($r['statut'] !== 'annulee'): ?>
-                            <form action="api/annuler-reservation.php" method="POST" style="display:inline;">
-                                <input type="hidden" name="reservation_id" value="<?= $r['id'] ?>">
-                                <button type="submit" class="btn btn-danger btn-sm confirm-delete">Annuler</button>
-                            </form>
-                            <?php endif; ?>
+                            <div class="table-actions">
+                                <a href="api/facture-pdf.php?id=<?= $r['id'] ?>" class="btn btn-outline btn-sm" target="_blank">Reçu PDF</a>
+                                <?php if ($r['statut'] !== 'annulee'): ?>
+                                <form action="api/annuler-reservation.php" method="POST" style="display:inline;">
+                                    <input type="hidden" name="reservation_id" value="<?= $r['id'] ?>">
+                                    <button type="submit" class="btn btn-danger btn-sm confirm-delete">Annuler</button>
+                                </form>
+                                <?php endif; ?>
+                            </div>
                         </td>
                     </tr>
                     <?php endforeach; ?>

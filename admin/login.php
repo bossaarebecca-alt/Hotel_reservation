@@ -39,7 +39,12 @@ unset($_SESSION['erreur_connexion']);
 
             <div class="form-group">
                 <label for="mot_de_passe">Mot de passe</label>
-                <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+                <div class="password-field">
+                    <input type="password" id="mot_de_passe" name="mot_de_passe" required>
+                    <button type="button" class="password-toggle" aria-label="Afficher le mot de passe">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
@@ -51,5 +56,6 @@ unset($_SESSION['erreur_connexion']);
     </div>
 </div>
 
+<script src="../js/script.js"></script>
 </body>
 </html>

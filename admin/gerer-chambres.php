@@ -14,6 +14,8 @@
 $chambres = $pdo->query("SELECT * FROM chambres ORDER BY id DESC")->fetchAll();
 $succes = $_SESSION['succes_admin'] ?? '';
 unset($_SESSION['succes_admin']);
+$erreur = $_SESSION['erreur_admin'] ?? '';
+unset($_SESSION['erreur_admin']);
 ?>
 
 <div class="admin-layout">
@@ -29,6 +31,10 @@ unset($_SESSION['succes_admin']);
             <div class="alert alert-success"><?= htmlspecialchars($succes) ?></div>
         <?php endif; ?>
 
+        <?php if ($erreur): ?>
+            <div class="alert alert-error"><?= htmlspecialchars($erreur) ?></div>
+        <?php endif; ?>
+
         <div class="admin-toolbar">
             <span style="color: var(--text-muted); font-size: 0.9rem;"><?= count($chambres) ?> chambre(s) au total</span>
             <button class="btn btn-primary" onclick="ouvrirModaleAjout()">+ Ajouter une chambre</button>
@@ -38,6 +44,7 @@ unset($_SESSION['succes_admin']);
             <table>
                 <thead>
                     <tr>
+                        <th>Photo</th>
                         <th>Nom</th>
                         <th>Type</th>
                         <th>Prix / nuit</th>
@@ -48,10 +55,16 @@ unset($_SESSION['succes_admin']);
                 </thead>
                 <tbody>
                     <?php if (empty($chambres)): ?>
-                        <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Aucune chambre enregistrée.</td></tr>
+                        <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">Aucune chambre enregistrée.</td></tr>
                     <?php endif; ?>
                     <?php foreach ($chambres as $c): ?>
                     <tr>
+                        <td>
+                            <img src="../<?= htmlspecialchars($c['image']) ?>"
+                                 alt="<?= htmlspecialchars($c['nom']) ?>"
+                                 style="width:60px; height:45px; object-fit:cover; border-radius:6px;"
+                                 onerror="this.src='../images/placeholder-chambre.svg'">
+                        </td>
                         <td><?= htmlspecialchars($c['nom']) ?></td>
                         <td><?= htmlspecialchars($c['type']) ?></td>
                         <td><?= number_format($c['prix_par_nuit'], 0, ',', ' ') ?> FCFA</td>
@@ -83,7 +96,7 @@ unset($_SESSION['succes_admin']);
 <div class="modal-overlay" id="modaleChambre">
     <div class="modal-box">
         <h3 id="modaleTitre">Ajouter une chambre</h3>
-        <form action="../api/chambres.php" method="POST">
+        <form action="../api/chambres.php" method="POST" enctype="multipart/form-data">
             <input type="hidden" name="action" id="form_action" value="ajouter">
             <input type="hidden" name="id" id="form_id" value="">
 
@@ -119,8 +132,11 @@ unset($_SESSION['succes_admin']);
             </div>
 
             <div class="form-group">
-                <label for="form_image">URL de l'image</label>
-                <input type="text" id="form_image" name="image" placeholder="images/chambre.jpg">
+                <label for="form_image_fichier">Photo de la chambre</label>
+                <img id="apercu_image_actuelle" src="" alt="Image actuelle"
+                     style="display:none; width:120px; height:90px; object-fit:cover; border-radius:8px; margin-bottom:10px;">
+                <input type="file" id="form_image_fichier" name="image_fichier" accept=".jpg,.jpeg,.png,.webp">
+                <small style="color: var(--text-muted); font-size: 0.78rem;">JPG, PNG ou WEBP — 3 Mo maximum. Laisser vide pour conserver la photo actuelle (en modification).</small>
             </div>
 
             <div class="form-group">
@@ -150,6 +166,7 @@ function ouvrirModaleAjout() {
     document.getElementById('form_action').value = 'ajouter';
     document.getElementById('form_id').value = '';
     document.querySelector('#modaleChambre form').reset();
+    document.getElementById('apercu_image_actuelle').style.display = 'none';
     document.getElementById('modaleChambre').classList.add('open');
 }
 
@@ -162,9 +179,16 @@ function ouvrirModaleEdition(chambre) {
     document.getElementById('form_description').value = chambre.description;
     document.getElementById('form_prix').value = chambre.prix_par_nuit;
     document.getElementById('form_capacite').value = chambre.capacite;
-    document.getElementById('form_image').value = chambre.image;
+    document.getElementById('form_image_fichier').value = '';
     document.getElementById('form_equipements').value = chambre.equipements;
     document.getElementById('form_disponible').checked = chambre.disponible == 1;
+
+    // Aperçu de la photo actuelle
+    const apercu = document.getElementById('apercu_image_actuelle');
+    apercu.src = '../' + chambre.image;
+    apercu.style.display = 'block';
+    apercu.onerror = function () { apercu.style.display = 'none'; };
+
     document.getElementById('modaleChambre').classList.add('open');
 }
 

@@ -57,7 +57,7 @@ unset($_SESSION['erreur_reservation']);
             <!-- Détails de la chambre -->
             <div>
                 <div class="room-img" style="border-radius: var(--radius); overflow:hidden; height: 360px; margin-bottom: 24px;">
-                    <img src="<?= htmlspecialchars($chambre['image']) ?>" alt="<?= htmlspecialchars($chambre['nom']) ?>" onerror="this.src='https://via.placeholder.com/700x400/f7f5f2/1a3c34?text=Hotel+Confort'">
+                    <img src="<?= htmlspecialchars($chambre['image']) ?>" alt="<?= htmlspecialchars($chambre['nom']) ?>" onerror="this.src='images/placeholder-chambre.svg'">
                 </div>
 
                 <span class="room-type-tag"><?= htmlspecialchars($chambre['type']) ?></span>

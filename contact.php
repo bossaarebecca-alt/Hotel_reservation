@@ -1,4 +1,10 @@
-<?php require_once 'api/config.php'; ?>
+<?php
+require_once 'api/config.php';
+$erreur = $_SESSION['erreur_contact'] ?? '';
+unset($_SESSION['erreur_contact']);
+$succes = $_SESSION['succes_contact'] ?? '';
+unset($_SESSION['succes_contact']);
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -38,10 +44,18 @@
 
         <div class="form-card" style="max-width: none; padding: 32px;">
             <p style="margin-bottom: 24px; color: var(--text-muted);">
-                📍 Lomé, Togo &nbsp;•&nbsp; ☎️ +228 90 00 00 00 &nbsp;•&nbsp; ✉️ contact@hotelconfort.com
+                📍 Lomé, Togo &nbsp;•&nbsp; ☎️ +228 93 66 31 40 &nbsp;•&nbsp; ✉️ bossaarebecca@gmail.com
             </p>
 
-            <form>
+            <?php if ($succes): ?>
+                <div class="alert alert-success"><?= htmlspecialchars($succes) ?></div>
+            <?php endif; ?>
+
+            <?php if ($erreur): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($erreur) ?></div>
+            <?php endif; ?>
+
+            <form action="api/contact.php" method="POST">
                 <div class="form-group">
                     <label for="nom">Nom complet</label>
                     <input type="text" id="nom" name="nom" required>

@@ -4,6 +4,7 @@
  * Traite la soumission du formulaire de réservation.
  */
 require_once 'config.php';
+require_once 'email_helper.php';
 
 // Seules les requêtes POST sont acceptées
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -102,6 +103,24 @@ $stmtInsert->execute([
     ':nombre_personnes' => $nombrePersonnes,
     ':prix_total' => $prixTotal,
 ]);
+
+// --- Envoi des emails de confirmation (client + admin) ---
+// Un échec d'envoi n'empêche jamais la réservation d'être validée : on l'ignore silencieusement
+// (l'erreur est tout de même journalisée par les fonctions d'envoi, voir error_log).
+$stmtClient = $pdo->prepare("SELECT * FROM utilisateurs WHERE id = :id");
+$stmtClient->execute([':id' => $utilisateurId]);
+$client = $stmtClient->fetch();
+
+$donneesReservation = [
+    'date_arrivee' => $dateArrivee,
+    'date_depart' => $dateDepart,
+    'prix_total' => $prixTotal,
+];
+
+if ($client) {
+    envoyerEmailConfirmationClient($donneesReservation, $chambre, $client);
+    envoyerEmailNotificationAdmin($donneesReservation, $chambre, $client);
+}
 
 header("Location: ../mon-compte.php?succes=1");
 exit;

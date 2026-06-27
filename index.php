@@ -85,7 +85,7 @@
             ?>
             <div class="room-card">
                 <div class="room-img">
-                    <img src="<?= htmlspecialchars($chambre['image']) ?>" alt="<?= htmlspecialchars($chambre['nom']) ?>" onerror="this.src='https://via.placeholder.com/400x300/f7f5f2/1a3c34?text=Hotel+Confort'">
+                    <img src="<?= htmlspecialchars($chambre['image']) ?>" alt="<?= htmlspecialchars($chambre['nom']) ?>" onerror="this.src='images/placeholder-chambre.svg'">
                 </div>
                 <div class="room-body">
                     <span class="room-type-tag"><?= htmlspecialchars($chambre['type']) ?></span>
@@ -157,8 +157,8 @@
             <div class="footer-col">
                 <h4>Contact</h4>
                 <p>Lomé, Togo</p>
-                <p>+228 90 00 00 00</p>
-                <p>contact@hotelconfort.com</p>
+                <p>+228 93 66 31 40</p>
+                <p>bossaarebecca@gmail.com</p>
             </div>
         </div>
         <div class="footer-bottom">

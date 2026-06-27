@@ -1,0 +1,17 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Fichiers de config sensibles (jamais sur GitHub)
+api/config_email.php
+
+# Dossiers temporaires d'éditeurs
+.vscode/
+*.swp
+
+# Dépendances (si jamais tu ajoutes composer/npm plus tard)
+/vendor/
+/node_modules/

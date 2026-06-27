@@ -91,6 +91,7 @@ $labelsStatut = [
                         <td><span class="badge <?= $badgeClass ?>"><?= $label ?></span></td>
                         <td>
                             <div class="table-actions">
+                                <a href="../api/facture-pdf.php?id=<?= $r['id'] ?>" class="btn btn-outline btn-sm" target="_blank">PDF</a>
                                 <?php if ($r['statut'] === 'en_attente'): ?>
                                     <form action="../api/maj-statut-reservation.php" method="POST" style="display:inline;">
                                         <input type="hidden" name="id" value="<?= $r['id'] ?>">

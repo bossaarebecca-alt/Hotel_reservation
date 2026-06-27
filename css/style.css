@@ -4,18 +4,18 @@
    ========================================================= */
 
 :root {
-    --primary: #1a3c34;       /* vert profond, esprit nature/calme */
-    --primary-light: #2d5a4f;
-    --accent: #d4a373;        /* doré chaud, touche chaleureuse */
-    --accent-light: #e8c9a3;
+    --primary: #0f2540;       /* bleu marine profond, esprit hôtel classique */
+    --primary-light: #1c3d63;
+    --accent: #c9a35c;        /* doré élégant */
+    --accent-light: #e3cd9a;
     --bg: #ffffff;
-    --bg-soft: #f7f5f2;
-    --text: #1f2421;
-    --text-muted: #6b7470;
-    --border: #e5e2dd;
+    --bg-soft: #f5f6f8;
+    --text: #1c1f24;
+    --text-muted: #677183;
+    --border: #e2e5ea;
     --success: #2e7d4f;
     --danger: #c0392b;
-    --warning: #d4a373;
+    --warning: #c9a35c;
     --radius: 10px;
     --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.10);
@@ -179,10 +179,15 @@ header {
 /* ---------- Hero ---------- */
 .hero {
     position: relative;
-    min-height: 560px;
+    min-height: 600px;
     display: flex;
     align-items: center;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    background-image:
+        linear-gradient(135deg, rgba(15, 37, 64, 0.88) 0%, rgba(15, 37, 64, 0.72) 60%, rgba(15, 37, 64, 0.55) 100%),
+        url('https://images.pexels.com/photos/15340447/pexels-photo-15340447/free-photo-of-classic-facade-of-luxury-hotel.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=1');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: #fff;
     overflow: hidden;
 }
@@ -191,13 +196,13 @@ header {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 80% 20%, rgba(212,163,115,0.25), transparent 50%);
+    background: radial-gradient(circle at 80% 20%, rgba(201,163,92,0.20), transparent 50%);
 }
 
 .hero-content {
     position: relative;
     max-width: 620px;
-    padding: 80px 24px;
+    padding: 90px 24px;
     margin: 0 auto;
 }
 
@@ -216,6 +221,7 @@ header {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 18px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35);
 }
 
 .hero-content p {
@@ -503,6 +509,39 @@ section {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: 2px solid var(--accent-light);
+}
+
+/* ---------- Champ mot de passe avec icône œil ---------- */
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
 }
 
 .form-footer-link {
